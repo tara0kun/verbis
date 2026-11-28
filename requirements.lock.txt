@@ -1,0 +1,13 @@
+﻿ctranslate2==4.8.1
+ddgs==9.15.0
+faster-whisper==1.2.1
+httpx==0.28.1
+numpy==2.5.2
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cuda-nvrtc-cu12==12.9.86
+nvidia-cudnn-cu12==9.24.0.43
+ollama==0.6.2
+onnxruntime==1.29.0
+openwakeword==0.6.0
+pytest==9.1.1
+sounddevice==0.5.6

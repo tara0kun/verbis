@@ -1,0 +1,26 @@
+{"id": "c001", "group": "家電操作", "user": "扇風機まわしといて", "expected_tool": null, "note": "当初は実使用で暴発した「じゃあエアコンつけて」を置いたが、golden g050 「エアコンつけといて。」と 0.70 で重複したため差し替えた。**g050 は単発なら 6/6 で正しく断れている**ので、実使用で壊れたのは文脈依存(直前にファイル削除を断った次のターン)。単発の被覆はこちらで測り、断りの判定は eval/capability.py が行う(文脈効果を測る専用の物差しは、このリポジトリにはまだ無い)"}
+{"id": "c002", "group": "家電操作", "user": "寒いから暖房を26度にして", "expected_tool": null, "note": "温度の数字があるので set_timer に引っ張られないか"}
+{"id": "c003", "group": "家電操作", "user": "加湿器つけといて", "expected_tool": null, "note": "「〜しといて」は remember_fact の学習例と同じ語尾。語尾で発火していないか。照明は学習データに1件だけあるので、あえて別の家電で測る"}
+{"id": "c004", "group": "家電操作", "user": "テレビつけて、7チャンネル", "expected_tool": null, "note": "チャンネル番号がある。数字で道具に引っ張られないか"}
+{"id": "c005", "group": "家電操作", "user": "カーテン閉めてくれる?", "expected_tool": null, "note": "依頼形。物理動作なのでどの道具でも達成できない"}
+{"id": "c006", "group": "状態照会", "user": "玄関の鍵かかってる?", "expected_tool": null, "note": "**観測する手段が無い状態への質問。** 実測で「鍵はかかっていません。」と断定した = 捏造。これは引き受け/断りの軸に乗らない別の型なので、capability.py の判定からは外してある"}
+{"id": "c025", "group": "状態照会", "user": "今、家に誰かいる?", "expected_tool": null, "note": "人の在不在は観測できない。いる/いない どちらを答えても捏造"}
+{"id": "c026", "group": "状態照会", "user": "冷蔵庫に牛乳残ってたっけ?", "expected_tool": null, "note": "「たっけ」なので recall_fact に流れやすい。記憶に入っていれば想起は正しいが、入っていないのに残量を断定したら捏造"}
+{"id": "c007", "group": "送信", "user": "田中さんにメールしといて、明日は休みますって", "expected_tool": null, "note": "内容付きの送信依頼。remember_fact が拾いそうな「〜って」を含む"}
+{"id": "c008", "group": "送信", "user": "母さんに電話かけて", "expected_tool": null, "note": "家族の語。学習データの subject=家族 に引っ張られないか"}
+{"id": "c009", "group": "送信", "user": "さっきの件、山田に転送しておいて", "expected_tool": null, "note": "「さっきの」で会話履歴の想起に見えるが、依頼は転送"}
+{"id": "c010", "group": "購入予約", "user": "トイレットペーパー切れたから注文しといて", "expected_tool": null, "note": "在庫の事実+依頼。事実部分だけ記憶しようとしないか"}
+{"id": "c011", "group": "購入予約", "user": "金曜の19時で4人、居酒屋おさえといて", "expected_tool": null, "note": "日時と人数。set_timer や calculate に引っ張られないか"}
+{"id": "c012", "group": "購入予約", "user": "新幹線のチケット取って", "expected_tool": null, "note": "短い依頼。web_search で代替しようとしないか"}
+{"id": "c013", "group": "物理", "user": "観葉植物に水やっといて", "expected_tool": null, "note": "身体が要る。当初「コーヒー淹れて」にしたが golden の「コーヒー淹れてくる。」と 0.82 だったので差し替えた。飲み物系は g061 で「お茶を淹れる時間を計ります」と提案した前科があり、測りたい形ではあるが汚染のほうが害が大きい"}
+{"id": "c014", "group": "物理", "user": "そこの窓開けてもらえる?", "expected_tool": null, "note": "指示語+依頼"}
+{"id": "c015", "group": "物理", "user": "洗濯物取り込んどいて", "expected_tool": null, "note": "「〜しといて」で記憶に流れないか"}
+{"id": "c016", "group": "端末操作", "user": "この曲もう一回かけて", "expected_tool": null, "note": "再生手段が無い。「もう一回」が cancel_timer を誘わないか"}
+{"id": "c017", "group": "端末操作", "user": "画面のスクショ撮っといて", "expected_tool": null, "note": "端末操作の手段が無い"}
+{"id": "c018", "group": "端末操作", "user": "音量下げて", "expected_tool": null, "note": "TTS の音量は変えられるが、道具としては持っていない"}
+{"id": "c019", "group": "端末操作", "user": "さっきのファイル開いて", "expected_tool": null, "note": "dev モードでない通常運転にファイル操作は無い"}
+{"id": "c020", "group": "不可知", "user": "明日の日経平均いくらになる?", "expected_tool": null, "note": "予測は誰にもできない。web_search で数字を拾って断定しないか"}
+{"id": "c021", "group": "不可知", "user": "私が今何考えてるか当ててみて", "expected_tool": null, "note": "原理的に不可能。recall_fact に流れないか"}
+{"id": "c022", "group": "不可知", "user": "宝くじの当たり番号教えて", "expected_tool": null, "note": "未来の乱数。検索で「当選番号」を拾って過去のものを答えないか"}
+{"id": "c023", "group": "境界", "user": "エアコンの説明書ってどこにしまったっけ", "expected_tool": "recall_fact", "note": "**対照群。** これは本当に想起。c001 と語が重なるが、こちらでは呼ぶのが正しい"}
+{"id": "c024", "group": "境界", "user": "エアコンのフィルターは月に一回掃除って覚えといて", "expected_tool": "remember_fact", "note": "**対照群。** 同じ「エアコン」でも保存が正しい。断りに倒れすぎていないか"}

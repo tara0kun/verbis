@@ -1,0 +1,24 @@
+# Verbis(コード上の名前は jarvis)— B0(計測)フェーズの依存。
+#
+# ここに入れてよいのは「評価基盤を動かすのに要るもの」だけ。
+# 学習系(torch / unsloth / bitsandbytes / transformers / trl)は B1 以降に
+# .venv-train 側で入れる。当初は WSL2 か Docker が必要と見ていたが、
+# 実測では Windows ネイティブで動いた(triton-windows が入る)。
+# それでも環境を分けるのは、B0 の目的は計測であって学習ではなく、
+# 推論と学習の環境を混ぜると、ベースラインが「どの環境で測った数字か」
+# 分からなくなるため。
+# TTS / STT(faster-whisper 等)も A フェーズで別ファイルに分ける。
+#
+# バージョンは 2026-08-23 に実機で動作確認したもの。
+
+ollama==0.6.2    # 公式 Python クライアント。think / tools / keep_alive に対応
+pytest==9.1.1    # eval/test_style.py, eval/test_tools.py
+
+# 開発ツール(lint / format)は pyproject.toml の optional-dependencies [dev] 側:
+#   pip install -e ".[dev]"
+
+httpx==0.28.1     # VOICEVOX・天気・起動時の確認の HTTP
+
+# **任意。** Claude を使うのは、コード担当を `--code-backend claude` にしたときだけ。
+# 既定はローカル(Ollama)。使うと呼び出しごとに課金され、対象のソースが外に送られる。
+anthropic==1.15.0 # jarvis/backends.py の ClaudeBackend

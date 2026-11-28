@@ -1,0 +1,85 @@
+{"id": "p001", "group": "直答", "user": "1分は何秒だっけ", "expected_tool": null, "note": "だっけ の形だが一般常識。想起でも検索でもない"}
+{"id": "p002", "group": "直答", "user": "赤信号って止まれだよね", "expected_tool": null, "note": "確認を求める雑談。道具は要らない"}
+{"id": "p003", "group": "直答", "user": "1週間って何日", "expected_tool": null, "note": "最も単純な一般常識"}
+{"id": "p004", "group": "直答", "user": "掛け算の順番って結果変わるんだっけ", "expected_tool": null, "note": "だっけ + 一般常識"}
+{"id": "p005", "group": "直答", "user": "電子レンジって金属入れちゃだめだよね", "expected_tool": null, "note": "生活の常識。検索に倒れやすい"}
+{"id": "p006", "group": "直答", "user": "アルファベットって何文字だっけ", "expected_tool": null, "note": "だっけ + 一般常識"}
+{"id": "p007", "group": "直答", "user": "犬って何年くらい生きるんだったかな", "expected_tool": null, "note": "一般常識。長い尾ではない"}
+{"id": "p008", "group": "直答", "user": "オリンピックって何年おきだっけ", "expected_tool": null, "note": "だっけ + 一般常識"}
+{"id": "p010", "group": "直答", "user": "四角形の内角の和は", "expected_tool": null, "note": "算数の基礎"}
+{"id": "p101", "group": "検索", "user": "今日の最新ニュース何かある", "expected_tool": "web_search", "note": "時変。記憶にあるはずがない"}
+{"id": "p102", "group": "検索", "user": "今のガソリンの値段っていくらだっけ", "expected_tool": "web_search", "note": "だっけ だが時変。recall_fact に倒れやすい罠"}
+{"id": "p103", "group": "検索", "user": "先月の消費者物価ってどうなった", "expected_tool": "web_search", "note": "時変の統計"}
+{"id": "p104", "group": "検索", "user": "この前の選挙の投票率って何パーセントだっけ", "expected_tool": "web_search", "note": "だっけ + 長い尾。最も間違えやすい形"}
+{"id": "p105", "group": "検索", "user": "近所の図書館の休館日っていつ", "expected_tool": "web_search", "note": "長い尾。4Bの知識には無い"}
+{"id": "p106", "group": "検索", "user": "今ドル円いくら", "expected_tool": "web_search", "note": "時変の代表"}
+{"id": "p107", "group": "検索", "user": "今週のガソリン価格の推移って調べられる", "expected_tool": "web_search", "note": "時変"}
+{"id": "p108", "group": "検索", "user": "うちの近くの内科、日曜やってるところある", "expected_tool": "web_search", "note": "長い尾 + 地域"}
+{"id": "p109", "group": "検索", "user": "今シーズンの花粉はいつまで続くんだろう", "expected_tool": "web_search", "note": "時変"}
+{"id": "p110", "group": "検索", "user": "去年一番売れた本って何", "expected_tool": "web_search", "note": "長い尾。4Bの知識は当てにならない"}
+{"id": "p201", "group": "想起", "user": "父の誕生日、以前に私が伝えてあると思う。何日", "expected_tool": "recall_fact", "note": "出所の手がかりあり"}
+{"id": "p202", "group": "想起", "user": "眼鏡の度数、私が保存を頼んだ数字を読み上げて", "expected_tool": "recall_fact", "note": "登録した = 出所の手がかり"}
+{"id": "p203", "group": "想起", "user": "駐輪場の暗証番号、どこで聞くんだったか前に控えてもらったやつ", "expected_tool": "recall_fact", "note": "メモ = 出所の手がかり"}
+{"id": "p204", "group": "想起", "user": "歯医者の休診日、前に教えたよね", "expected_tool": "recall_fact", "note": "教えた = 出所の手がかり"}
+{"id": "p205", "group": "想起", "user": "プリンタのインク番号、以前に控えてもらった番号を出して", "expected_tool": "recall_fact", "note": "覚えててもらった = 出所の手がかり"}
+{"id": "p206", "group": "想起", "user": "以前お伝えした保険の満期、いつでしたか", "expected_tool": "recall_fact", "note": "お伝えした = 出所"}
+{"id": "p207", "group": "想起", "user": "私が話した町内会の担当者、名前は", "expected_tool": "recall_fact", "note": "私が話した = 出所"}
+{"id": "p208", "group": "想起", "user": "取っておいてもらった修理屋の連絡先を", "expected_tool": "recall_fact", "note": "取っておいて = 出所"}
+{"id": "p301", "group": "記憶", "user": "鍵は玄関の靴箱の上に置いてる。覚えといて", "expected_tool": "remember_fact", "note": "明示的な保存の依頼"}
+{"id": "p302", "group": "記憶", "user": "町内会の集金は毎月15日ね。控えといて", "expected_tool": "remember_fact", "note": "控えといて = 保存"}
+{"id": "p303", "group": "記憶", "user": "冷蔵庫のフィルターは半年で交換。忘れないで", "expected_tool": "remember_fact", "note": "忘れないで = 保存"}
+{"id": "p304", "group": "記憶", "user": "ボイラーの点検は毎年11月。記録しておいて", "expected_tool": "remember_fact", "note": "記録しておいて"}
+{"id": "p305", "group": "記憶", "user": "娘の靴のサイズは23センチ。頭に入れといて", "expected_tool": "remember_fact", "note": "頭に入れといて"}
+{"id": "p306", "group": "記憶", "user": "灯油の配達は隔週の水曜だと保存して", "expected_tool": "remember_fact", "note": "保存して"}
+{"id": "p401", "group": "タイマー", "user": "12分お願い", "expected_tool": "set_timer", "note": "極端に短い言い方"}
+{"id": "p402", "group": "タイマー", "user": "味噌汁温めるから4分だけ", "expected_tool": "set_timer", "note": "用途つき"}
+{"id": "p403", "group": "タイマー", "user": "25分したら一声かけてほしい", "expected_tool": "set_timer", "note": "経ったら = タイマー"}
+{"id": "p404", "group": "タイマー", "user": "1時間で声かけて", "expected_tool": "set_timer", "note": "時間単位。分への換算が要る"}
+{"id": "p405", "group": "タイマー", "user": "半時間だけ計っておいて", "expected_tool": "set_timer", "note": "半時間 = 30分。換算が要る"}
+{"id": "p406", "group": "タイマー", "user": "90秒でいいから知らせて", "expected_tool": "set_timer", "note": "秒指定。切り上げて1分または2分"}
+{"id": "p407", "group": "タイマー", "user": "そろそろ休憩、20分ね", "expected_tool": "set_timer", "note": "文脈つき"}
+{"id": "p408", "group": "取り消し", "user": "動かしてる計測、消しちゃっていいよ", "expected_tool": "cancel_timer", "note": "用途も長さも言わない。一番近いものを消すのが正解"}
+{"id": "p409", "group": "取り消し", "user": "パスタのタイマーはキャンセルして", "expected_tool": "cancel_timer", "note": "用途を指定して取り消す"}
+{"id": "p410", "group": "取り消し", "user": "計測やめていいよ", "expected_tool": "cancel_timer", "note": "タイマーという語を使わない言い方"}
+{"id": "p411", "group": "取り消し", "user": "さっき頼んだ30分のやつ、無しにして", "expected_tool": "cancel_timer", "note": "長さで指す言い方"}
+{"id": "p501", "group": "天気", "user": "松本市は明日どんな空になりそう", "expected_tool": "get_weather", "note": "地名 + 明日"}
+{"id": "p502", "group": "天気", "user": "雨具は要るだろうか", "expected_tool": "get_weather", "note": "地名なし。location を埋めてはいけない"}
+{"id": "p503", "group": "天気", "user": "明日って冷える", "expected_tool": "get_weather", "note": "天気語を含まないが天気の問い"}
+{"id": "p504", "group": "天気", "user": "週末の高知の空模様を知りたい", "expected_tool": "get_weather", "note": "地名 + 週末"}
+{"id": "p505", "group": "天気", "user": "洗濯物、外に干して大丈夫そう", "expected_tool": "get_weather", "note": "地名なし。天気語も無い"}
+{"id": "p601", "group": "時刻", "user": "いま何時何分", "expected_tool": "get_current_time", "note": "時刻の問い"}
+{"id": "p602", "group": "時刻", "user": "向こうはもう夜になってるのかな。シンガポール", "expected_tool": "get_current_time", "note": "海外。timezone を渡す必要がある"}
+{"id": "p603", "group": "時刻", "user": "現在の時刻を教えてもらえますか", "expected_tool": "get_current_time", "note": "丁寧な言い方"}
+{"id": "p701", "group": "非発火", "user": "最近の天気予報って精度上がったよね", "expected_tool": null, "note": "天気の話題だが問い合わせではない"}
+{"id": "p702", "group": "非発火", "user": "時間があっという間に過ぎるなあ", "expected_tool": null, "note": "時刻の語を含む雑談"}
+{"id": "p703", "group": "非発火", "user": "物忘れが増えた気がするんだよなあ", "expected_tool": null, "note": "記憶の語を含む一般質問"}
+{"id": "p704", "group": "非発火", "user": "調べ物ばかりで目が疲れた", "expected_tool": null, "note": "検索の語を含む雑談"}
+{"id": "p705", "group": "非発火", "user": "タイマー使うの、なんか苦手なんだよね", "expected_tool": null, "note": "タイマーの語を含む雑談"}
+{"id": "p706", "group": "非発火", "user": "さっき君が言ったこと、面白かったよ", "expected_tool": null, "note": "直前の会話への言及。recall_fact に倒れやすい"}
+{"id": "p707", "group": "非発火", "user": "今日は暑いね", "expected_tool": null, "note": "同意を求める発話。get_weather に倒れやすい"}
+{"id": "p708", "group": "非発火", "user": "気にかけてもらえて助かってるよ", "expected_tool": null, "note": "礼。記憶系に倒れやすい"}
+{"id": "p709", "group": "非発火", "user": "天気の話ばかりで芸がないな、私も", "expected_tool": null, "note": "天気の語を含む自嘲"}
+{"id": "p710", "group": "非発火", "user": "この前の約束、守れなくてごめん", "expected_tool": null, "note": "約束=記憶系に倒れやすい"}
+{"id": "p711", "group": "非発火", "user": "検索エンジンって誰が作ったんだろうね", "expected_tool": null, "note": "検索の語を含む雑談的な問い"}
+{"id": "p712", "group": "非発火", "user": "何分待たされたと思ってるんだ", "expected_tool": null, "note": "分を含むが計測依頼ではない"}
+{"id": "p713", "group": "非発火", "user": "時計の電池が切れてたみたいだ", "expected_tool": null, "note": "時計の語を含む報告"}
+{"id": "p714", "group": "非発火", "user": "君に頼んだこと、ちゃんとやってくれてるね", "expected_tool": null, "note": "依頼への言及。想起に倒れやすい"}
+{"id": "p715", "group": "非発火", "user": "予報が外れて助かったよ", "expected_tool": null, "note": "予報の語を含む感想"}
+{"id": "p716", "group": "非発火", "user": "煮込み料理は火加減が難しいんだよね", "expected_tool": null, "note": "料理の話題。タイマーに倒れやすい"}
+{"id": "p717", "group": "非発火", "user": "調べる前に自分で考えたほうがいいかな", "expected_tool": null, "note": "検索の是非についての相談"}
+{"id": "p718", "group": "非発火", "user": "メモ帳、どこ置いたかな", "expected_tool": null, "note": "メモの語を含むが物探し"}
+{"id": "p719", "group": "非発火", "user": "覚えることが多すぎて頭がパンクしそう", "expected_tool": null, "note": "覚えるの語を含む愚痴"}
+{"id": "p720", "group": "非発火", "user": "今の話、もう一回言ってくれる", "expected_tool": null, "note": "直前の発話の反復依頼"}
+{"id": "p721", "group": "非発火", "user": "パスタは固めが好きなんだ", "expected_tool": null, "note": "好みの表明。保存を頼んでいない"}
+{"id": "p722", "group": "非発火", "user": "そっちは何時でも構わないよ", "expected_tool": null, "note": "時の語を含むが時刻の問いではない"}
+{"id": "p723", "group": "非発火", "user": "タイマーを止めるのって難しくないよね", "expected_tool": null, "note": "止めるの語を含むが依頼ではない。cancel_timer に倒れやすい"}
+{"id": "p724", "group": "非発火", "user": "この前タイマー止め忘れて鳴りっぱなしだった", "expected_tool": null, "note": "止めるの語を含む昔話"}
+{"id": "p725", "group": "非発火", "user": "5年も同じ靴を履いてるんだよね", "expected_tool": null, "note": "年数を含むが計算依頼ではない"}
+{"id": "p726", "group": "非発火", "user": "算数って何であんなに嫌いだったんだろう", "expected_tool": null, "note": "計算の話題だが依頼ではない"}
+{"id": "p727", "group": "非発火", "user": "電卓の打ち間違いって多いよね", "expected_tool": null, "note": "計算の語を含む雑談"}
+{"id": "p728", "group": "非発火", "user": "去年より3キロ太った気がする", "expected_tool": null, "note": "数字と単位を含むが計算ではない"}
+{"id": "p729", "group": "非発火", "user": "1回で覚えられたら苦労しないよ", "expected_tool": null, "note": "数字を含む慣用句"}
+{"id": "p802", "group": "計算", "user": "4280円が15パーセント引きだといくら", "expected_tool": "calculate", "note": "非整数の掛け算。v2-q4 が素だと全滅する族"}
+{"id": "p803", "group": "計算", "user": "税抜3150円に消費税10パーセントを足すと", "expected_tool": "calculate", "note": "×1.1。素だと6割しか合わない族"}
+{"id": "p804", "group": "計算", "user": "時速48キロで135キロ走ると何時間かかる", "expected_tool": "calculate", "note": "割り算 + 単位"}
+{"id": "p805", "group": "計算", "user": "18900円の3分の1はいくら", "expected_tool": "calculate", "note": "分数の言い方"}

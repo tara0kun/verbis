@@ -1,0 +1,86 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# 秘密情報
+.env
+.env.*
+!.env.example
+
+# 会話ログ・記憶層は生活の生ログそのものなので絶対にコミットしない。
+# 会話ログを出すときは必ずこのいずれかの名前に置くこと。
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+data/memory/
+data/timers.json
+logs/
+*.log
+*.transcript.jsonl
+conversations/
+
+# 音声の生データ(本人・家族の声が入る)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# モデル成果物(サイズが大きくGitに載せない)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+adapters/
+merged/
+checkpoints/
+
+# 計測結果は残す(before/after比較の資産)。ただし生成物の巨大なものは除く。
+# eval/results/ と bench/results/ は意図的に追跡する。
+# ※公開版では生の計測結果そのものを省いている(集計は README に記載)。
+# bench の *.env.txt(環境フィンガープリント)も追跡対象。数値だけ残しても比較できない。
+
+# OS / エディタ
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# 学習用 venv と成果物
+.venv-train/
+train/outputs/
+unsloth_compiled_cache/
+
+# train/export_ollama.py が生成する Modelfile は絶対パスを含む(環境依存)。
+train/Modelfile.jarvis-v2*
+# v15 以降と seed 違い(v11s43 など)も生成物。追跡すると機材依存のパスが混ざる。
+train/Modelfile.jarvis-v1[5-9]*
+train/Modelfile.jarvis-*s[0-9]*
+# コード特化(2026-09-08〜)も生成物。**一度うっかり追跡してしまった。**
+# 生成された Modelfile は**絶対に追跡しない**(マシン固有の絶対パスが入る)。
+# 2026-09-10 に `jarvis-merged-v1` を取りこぼした。名前で列挙せず、
+# **Modelfile は全部**外す。
+train/Modelfile.*
+
+# ウェイクワードの学習素材。**合成音は作り直せるので置かない。**
+# scripts/make_wake_*.py で再生成できる（VOICEVOX 起動が前提）。
+data/wake/positives/
+data/wake/negatives/
+data/wake/*.npy
+wake_out/

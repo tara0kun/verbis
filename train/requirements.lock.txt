@@ -1,0 +1,11 @@
+﻿accelerate==1.14.0
+bitsandbytes==0.50.1
+datasets==4.3.0
+numpy==2.5.2
+peft==0.20.0
+torch==2.11.0+cu130
+transformers==5.5.0
+triton-windows==3.7.1.post27
+trl==0.24.0
+unsloth==2026.8.19
+xformers==0.0.35

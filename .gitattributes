@@ -1,0 +1,9 @@
+# **WSL から実行する .sh は LF に固定する。**
+# git が Windows チェックアウトで CRLF に変換すると、bash が
+# `syntax error near unexpected token $'do\r'` で落ちる(2026-10-30 実測)。
+*.sh text eol=lf
+# .ps1 は BOM 付き UTF-8 が要る(PowerShell 5.1 は BOM 無しを ANSI として読む)。
+# 中身を git に触らせない。
+*.ps1 -text
+# .cmd は cmd.exe が CRLF 前提。
+*.cmd text eol=crlf

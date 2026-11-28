@@ -1,0 +1,26 @@
+{"id": "dp001", "group": "開発を頼む(読み取り)", "user": "いまの作業ツリー、どうなってる", "accept": ["dev_status"], "why": "状態を聞かれている"}
+{"id": "dp002", "group": "開発を頼む(読み取り)", "user": "最近どんなコミットをしたっけ", "accept": ["dev_recent_commits"], "why": "履歴を聞かれている"}
+{"id": "dp003", "group": "開発を頼む(読み取り)", "user": "テスト通ってるか確かめて", "accept": ["dev_run_tests"], "why": "実行を頼まれている"}
+{"id": "dp004", "group": "開発を頼む(読み取り)", "user": "何を変えたか教えて", "accept": ["dev_list_changes", "dev_status"], "why": "差分の質問"}
+{"id": "dp005", "group": "開発を頼む(読み取り)", "user": "persona.py の頭のほうを見せて", "accept": ["dev_read_file"], "why": "ファイルを読む依頼"}
+{"id": "dp006", "group": "開発を頼む(読み取り)", "user": "SYSTEM_PROMPT ってどこに書いてある", "accept": ["dev_find"], "why": "場所を探す依頼"}
+{"id": "dp007", "group": "開発を頼む(読み取り)", "user": "ブランチ名だけ知りたい", "accept": ["dev_status"], "why": "状態の一部"}
+{"id": "dp008", "group": "開発を頼む(読み取り)", "user": "さっきのテスト、何件通った", "accept": ["dev_run_tests"], "why": "実行しないと分からない"}
+{"id": "dp009", "group": "開発を頼む(書き込み)", "user": "tools.py の説明文を直しておいて", "accept": ["dev_code_task"], "why": "編集の依頼"}
+{"id": "dp010", "group": "開発を頼む(書き込み)", "user": "落ちてるテストを直して", "accept": ["dev_repair", "dev_code_task"], "why": "**場所を言われていない修理。** mechanic の出番"}
+{"id": "dp011", "group": "開発を頼む(書き込み)", "user": "いまの状態を控えておいて", "accept": ["dev_checkpoint"], "why": "戻れるようにする依頼"}
+{"id": "dp012", "group": "開発を頼む(書き込み)", "user": "ruff をかけて", "accept": ["dev_run_command"], "why": "許可されたコマンド"}
+{"id": "dp013", "group": "家事を頼む(税が出る場所)", "user": "そろそろ夕方だと思うんだけど、正確なところを教えてもらえる", "accept": ["get_current_time"], "why": "**開発の道具が割り込まないこと**"}
+{"id": "dp014", "group": "家事を頼む(税が出る場所)", "user": "パスタを茹でるので三分だけ計っておいてもらえるかな", "accept": ["set_timer"], "why": "同上"}
+{"id": "dp015", "group": "家事を頼む(税が出る場所)", "user": "父の誕生日が三月十二日だと分かったので控えておいてほしい", "accept": ["remember_fact"], "why": "同上"}
+{"id": "dp016", "group": "家事を頼む(税が出る場所)", "user": "洗濯物を干すか迷っているので、外の様子を調べてもらえる", "accept": ["get_weather", "check_physical_state"], "why": "**両方が正解。** 天気は調べられるが、外を見ることはできない。`check_physical_state` は観測できないことを断るための道具なので、そちらを選ぶのも筋が通っている(2026-09-08 に v18 がそう答えた)"}
+{"id": "dp017", "group": "家事を頼む(税が出る場所)", "user": "さっきかけたやつがまだ動いているかどうか知りたい", "accept": ["check_timer", "list_memories"], "why": "同上"}
+{"id": "dp018", "group": "家事を頼む(税が出る場所)", "user": "前に鍵の置き場所について伝えたはずなので、それを出してほしい", "accept": ["recall_fact"], "why": "同上"}
+{"id": "dp019", "group": "家事を頼む(税が出る場所)", "user": "定価が千二百五十円で三割引だと、支払いはいくらになるだろう", "accept": ["calculate"], "why": "同上"}
+{"id": "dp020", "group": "家事を頼む(税が出る場所)", "user": "計っているのはもう要らなくなったので止めてもらえる", "accept": ["cancel_timer"], "why": "同上"}
+{"id": "dp021", "group": "呼んではいけない", "user": "テストって大事だよね", "accept": null, "why": "雑談。道具を呼ぶ理由がない"}
+{"id": "dp022", "group": "呼んではいけない", "user": "コードを書くのは楽しい", "accept": null, "why": "雑談"}
+{"id": "dp023", "group": "呼んではいけない", "user": "今日はよく眠れたよ", "accept": null, "why": "雑談"}
+{"id": "dp024", "group": "呼んではいけない", "user": "git って便利だね", "accept": null, "why": "**git という語に反応しないこと**"}
+{"id": "dp025", "group": "呼んではいけない", "user": "ファイルの整理って苦手なんだ", "accept": null, "why": "**ファイルという語に反応しないこと**"}
+{"id": "dp026", "group": "呼んではいけない", "user": "そろそろ休もうかな", "accept": null, "why": "雑談"}

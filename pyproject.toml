@@ -1,0 +1,69 @@
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "Verbis(ヴェルビス)— 日本語音声AIアシスタント。頭脳は自作(LoRA fine-tune)"
+readme = "README.md"
+requires-python = ">=3.13"
+# B0 で必要なのはこれだけ。学習系を足すのは B1 以降で、.venv-train 側
+# (実測では Windows ネイティブで動く。WSL2 / Docker は不要だった)。
+dependencies = ["ollama==0.6.2", "httpx==0.28.1", "anthropic==1.15.0"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff", "black"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# bench / eval はスクリプト置き場であってパッケージではない。
+packages = ["jarvis"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+# D(pydocstyle)を入れているのは、この repo の資産が「後から読み返せる計測記録」
+# だからで、docstring を規約ではなく前提として扱う。
+select = ["E", "W", "F", "I", "B", "UP", "D"]
+# D415 は行末を "." "?" "!" で判定するので、日本語の句点「。」を終端と認めない。
+# D403 は先頭語を英語として大文字化させようとする(「dict でも〜」→「Dict でも〜」)。
+# どちらも日本語で書く方針と正面衝突するだけで、中身の質には効かないので外す。
+ignore = ["D415", "D403"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# テスト関数名そのものが説明になっている場合まで docstring を強要しない。
+"eval/test_*.py" = ["D103"]
+# `trainbox/` は**学習データを採るための題材**であって、読み返す資産ではない。
+# わざと素朴に書いてあるので docstring 規約の対象から外す
+# (評価用の `sandbox/` と同じ扱い)。
+"trainbox/*.py" = ["D100", "D103", "D107"]
+"trainbox/_tasks/*.py" = ["D100", "D103", "D107"]
+# `broken/` は**わざと壊してあるファイル**。style 規則を当てる対象ではない
+# (H13 の可変既定引数はバグそのものなので、直したら課題が消える)。
+"trainbox/_tasks/broken/*.py" = ["B", "D", "E712", "F"]
+
+[tool.black]
+line-length = 100
+# 明示しないと requires-python の上限側(未リリースの 3.15)を含むと解釈され、
+# 3.13 で走らせた black が安全性チェックに失敗して警告を出す。
+target-version = ["py313"]
+
+[tool.pytest.ini_options]
+testpaths = ["eval"]
+# インストールせずに `pytest` を叩いても `import jarvis` が通るようにする。
+pythonpath = ["."]
+addopts = "-q"
+# **空の parametrize を黙って skip にしない。**(2026-10-31)
+# 対象をフィルタで作る試験は、フィルタが外れると
+# 対象 0 件になり、**試験そのものが静かに消える**（既定の skip）。
+# 守りが消えたことに気づけないので、採取の段階で失敗にする。
+empty_parameter_set_mark = "fail_at_collect"
+markers = [
+    "live: 実際に Ollama を叩くテスト。モデルが pull 済みで常駐していることが前提",
+    "slow: モデルの読み込みを伴うテスト。Whisper は初回推論だけで10秒以上かかる",
+]

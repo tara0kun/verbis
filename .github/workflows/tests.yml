@@ -1,0 +1,70 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+    # 文書だけの push では走らせない（Actions の分数を食うので）
+    paths-ignore: ["docs/**", "**/*.md"]
+  pull_request:
+    paths-ignore: ["docs/**", "**/*.md"]
+  workflow_dispatch:
+
+# 読むだけ。secrets は一切使わない（ANTHROPIC_API_KEY も渡さない）
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Windows 専用コード（ctypes.windll / winsound / powershell）はどのテストからも呼ばれず、
+    # CUDA DLL の試験は win32 以外で skip になる。windows-latest は分数が 2 倍かかる
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install -U pip
+          # pyproject の宣言分（ollama / httpx / anthropic + pytest / ruff / black）
+          pip install -e ".[dev]"
+          # 宣言漏れ。テストが import するが pyproject にも requirements.txt にも無い。
+          #   numpy  : test_stt / test_wakeword / test_listen_wake / test_train_wake の収集と test_tooling
+          #   pyyaml : scripts/train_wake.py の top-level import（test_train_wake）
+          #   pillow : test_gamewatch
+          #   ddgs   : test_search_safety（monkeypatch "ddgs.DDGS" に実体が要る）
+          # 版は requirements.lock.txt にあるものはそれに揃える。
+          # faster-whisper / openwakeword / sounddevice / torch は入れない（無くても通る）
+          pip install "numpy==2.5.2" "ddgs==9.15.0" pyyaml pillow
+
+      - name: Tests
+        run: |
+          deselect=(
+            # Ollama が動いていないと落ちる（live 印が無い）
+            'eval/test_gamewatch.py::test_使えないときは理由を返す'
+            # openWakeWord の学習済みモデル（同梱されない）が手元に無いと落ちる
+            'eval/test_tooling.py::test_VOICEVOX_が無くても止めない'
+            # Windows のパス規則が前提。Linux では "C:" も "\" も普通の名前で、
+            # workspace の中に解決されるので WorkspaceError にならない
+            'eval/test_devtools.py::test_作業範囲の外は触れない[C:/Windows/System32/drivers/etc/hosts]'
+            'eval/test_devtools.py::test_作業範囲の外は触れない[..\\..\\outside.txt]'
+          )
+          args=()
+          for d in "${deselect[@]}"; do args+=(--deselect "$d"); done
+          # live は Ollama を叩く。test_gamewatch の 2 件は live_model fixture を通らないので、
+          # nvidia-smi の無いランナーでは skip されず ConnectionError で落ちる
+          pytest -m "not live" -rfEs "${args[@]}"
+
+      - name: Ruff (non-blocking)
+        # 違反がまだ多いので、CI を赤にしないよう集計の表示だけにする。片付いたら外す
+        continue-on-error: true
+        run: ruff check . --statistics

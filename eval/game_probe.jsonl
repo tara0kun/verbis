@@ -1,0 +1,5 @@
+{"id": "gp001", "scene": "戦闘HUD", "facts": ["210/300", "21/30", "47", "Frost Golem", "1,284"], "image": "gp001.png"}
+{"id": "gp002", "scene": "持ち物", "facts": ["Healing Potion", "3", "Iron Ore", "27", "Ancient Key", "12"], "image": "gp002.png"}
+{"id": "gp003", "scene": "会話", "facts": ["Mira", "bridge", "north", "collapsed", "ferryman", "Sable Cove"], "image": "gp003.png"}
+{"id": "gp004", "scene": "進行状況", "facts": ["Sunstones", "4/7", "12:45", "850"], "image": "gp004.png"}
+{"id": "gp005", "scene": "地図", "facts": ["You", "Ruins", "Harbor"], "image": "gp005.png"}
